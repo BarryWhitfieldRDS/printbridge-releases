@@ -29,15 +29,15 @@ Follow **[RUNBOOK.md](RUNBOOK.md)** for the full, detailed steps. Come back here
 
 ## Step 2 — Install PrintBridge on the LAN machine
 
-Download `printbridge-windows-amd64.exe` from the **[Releases page](https://github.com/BarryWhitfieldRDS/printbridge-releases/releases/latest)** — no GitHub account or login is required, this repository is public.
-
-With the GitHub CLI (grabs the **latest** release automatically — no tag to look up or keep updated):
+Download `printbridge-windows-amd64.exe` from the **[public releases mirror](https://github.com/BarryWhitfieldRDS/printbridge-releases/releases/latest)** — no GitHub account or login required, this is the recommended path for customers/MSPs. It's kept in sync automatically with this repository's own releases and contains only binaries and install docs, no source code.
 
 ```powershell
-gh release download --repo BarryWhitfieldRDS/printbridge-releases --pattern "printbridge-windows-amd64.exe"
+gh release download --repo BarryWhitfieldRDS/printbridge-releases-releases --pattern "printbridge-windows-amd64.exe"
 ```
 
-(Drop `--pattern` to grab everything including the checksums file. To pin a specific version instead, add the tag: `gh release download v0.2.0 --repo BarryWhitfieldRDS/printbridge-releases`.)
+(Drop `--pattern` to grab everything including the checksums file. To pin a specific version instead, add the tag: `gh release download v0.2.0 --repo ...`.)
+
+If you're Reflexdata staff working from this private repo directly instead, the same release is also published here — that requires a GitHub credential with read access (same requirement as cloning the repository): `gh release download --repo BarryWhitfieldRDS/printbridge-releases --pattern "printbridge-windows-amd64.exe"`.
 
 ### Install as a Windows Service
 
