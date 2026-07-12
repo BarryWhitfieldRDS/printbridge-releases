@@ -1,0 +1,18 @@
+[Unit]
+Description=PrintBridge - SSH-tunneled remote print relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/printbridge run -config /etc/printbridge/config.json -webui-addr 127.0.0.1:8080
+Restart=on-failure
+RestartSec=5
+
+# Uncomment and set if the bridge's private key is stored encrypted at rest
+# (see internal/sshtunnel/loader.go) - required for the tunnel to reconnect
+# unattended after this unit restarts.
+# Environment=PRINTBRIDGE_PASSPHRASE=changeme
+
+[Install]
+WantedBy=multi-user.target
